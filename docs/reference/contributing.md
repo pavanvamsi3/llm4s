@@ -104,9 +104,11 @@ Your PR description must explain:
 
 A PR with just "Add feature X" and no context will take longer to review and may be closed.
 
-### Commit Messages
+### Commit History
 
-Use imperative mood. Explain the *why*, not just the *what*.
+We expect a **clean, meaningful commit history** in every PR. Each commit should represent a logical unit of work with a clear message. Use your git tool of choice (IDE, CLI, etc.) to keep your history tidy.
+
+**Commit messages** — use imperative mood. Explain the *why*, not just the *what*.
 
 ```
 # Good
@@ -119,9 +121,16 @@ updated stuff
 fix
 changes
 wip
+fixed scalafmt
+address review comments
 ```
 
-If your PR has a messy commit history, squash it into clean, logical commits before requesting review.
+**Keep it clean as you go** — don't accumulate noise commits:
+- When fixing something in your most recent commit, amend it rather than adding a new "fix" commit
+- Before requesting review, squash any work-in-progress or fix-up commits into clean, logical commits
+- After addressing review feedback, clean up your history (amend or squash) before pushing — reviewers don't need to see "fixed typo" or "addressed review" commits
+
+A single well-described commit is ideal for most PRs. Multiple commits are fine when they represent genuinely distinct logical steps.
 
 ### No Unrelated Changes
 
@@ -239,7 +248,7 @@ git push origin fix/short-description
 
 - Address all feedback before re-requesting review
 - If you disagree with feedback, explain your reasoning — don't silently ignore it
-- Push new commits (don't force-push during review — it makes it harder to see what changed)
+- Clean up your commit history after making changes — amend or squash fix-up commits so the final history is clean and meaningful
 
 ---
 
